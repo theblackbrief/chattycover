@@ -1,539 +1,189 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChattyCover — Your Game On Display | Smart LED Golf Cover</title>
-<meta name="description" content="The world's first smart LED golf club head cover. Display your stats, course info, and trash talk — right on your bag. Patent pending.">
-<meta name="keywords" content="golf club head cover, LED golf accessory, smart golf cover, golf tech, ChattyCover">
-<meta property="og:title" content="ChattyCover — Your Game On Display | Smart LED Golf Cover">
-<meta property="og:description" content="The world's first smart LED golf club head cover. Your stats, course info, and trash talk — right on your bag.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChattyCover | Your Game. On Display.</title>
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://chattycover.com/">
+<meta name="description" content="A concept for a leather golf head cover with a small display built in. Type a message and see it on the cover.">
+<meta property="og:title" content="ChattyCover. Your Game. On Display.">
+<meta property="og:description" content="Every round has a story. Now it's on display. Type a message and see it on the cover.">
 <meta property="og:image" content="https://chattycover.com/og-image.jpg">
 <meta property="og:url" content="https://chattycover.com">
-<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ChattyCover — Your Game On Display | Smart LED Golf Cover">
-<meta name="twitter:description" content="The world's first smart LED golf club head cover.">
-<meta name="twitter:image" content="https://chattycover.com/og-image.jpg">
-<link rel="canonical" href="https://chattycover.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:#0D1208;color:#F5F0E8;font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0D1208;color:#F5F0E8;color-scheme:dark;font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.04;margin:0;font-weight:900;text-wrap:balance}
+em{font-style:italic;font-weight:700;color:#E8C97A}
+h1{font-size:clamp(42px,6.2vw,88px)}
+h2{font-size:clamp(36px,5vw,68px)}
+h2 em{display:block}
+h3{font-size:24px;margin:22px 0 6px}
+p{margin:0;max-width:56ch}
+a{color:#E8C97A;text-underline-offset:4px}
+:focus-visible{outline:2px solid #F5F0E8;outline-offset:3px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.rule{height:2px;border:0;margin:0;background:linear-gradient(90deg,#C9A84C00,#C9A84C 15%,#C9A84C 85%,#C9A84C00)}
+.bar{width:96px;height:3px;background:#C9A84C;margin:0 0 26px}
+.btn{min-height:56px;padding:0 28px;border:0;border-radius:8px;background:linear-gradient(#E8C97A,#C9A84C);color:#0D1208;font:700 16px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#F0D690}
+nav{position:absolute;inset:0 0 auto;z-index:3;padding:22px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+nav b{font:900 26px 'Playfair Display',Georgia,serif;color:#C9A84C}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:#F5F0E8;font-weight:500;text-decoration-color:#C9A84C}
 
-/* NAV */
-nav{
-position:fixed;top:0;left:0;right:0;z-index:100;
-display:flex;justify-content:space-between;align-items:center;
-padding:20px 48px;
-background:linear-gradient(to bottom,rgba(13,18,8,0.92),rgba(13,18,8,0));
-}
-.nav-logo{
-font-family:‘Playfair Display’,serif;
-font-size:1.6rem;font-weight:700;
-color:#C9A84C;text-decoration:none;letter-spacing:0.02em;
-text-shadow:0 2px 12px rgba(0,0,0,0.6);
-}
-.nav-btn{
-padding:11px 30px;
-border:1px solid #C9A84C;
-color:#C9A84C;background:transparent;
-font-family:‘DM Sans’,sans-serif;
-font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;
-cursor:pointer;text-decoration:none;transition:all 0.3s;
-}
-.nav-btn:hover{background:#C9A84C;color:#0D1208;}
+#stage{position:relative;height:100svh;min-height:640px;max-height:940px;overflow:hidden;background:#2a1c0c}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#stage::before{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(#0D1208d9,#0D120873 24%,#0D120800 44%,#0D120800 58%,#0D1208d9 84%,#0D1208),radial-gradient(ellipse at 50% 55%,#0D120800 45%,#0D1208a6)}
+.top{position:absolute;z-index:2;top:clamp(92px,13vh,128px);inset-inline:24px;text-align:center;text-shadow:0 2px 30px #0D1208}
+.say{position:absolute;z-index:2;bottom:26px;inset-inline:24px;text-align:center}
+.window{display:flex;gap:8px;max-width:680px;margin:0 auto;padding:9px;border-radius:14px;background:linear-gradient(#7a4a2e,#5a331d);box-shadow:0 14px 40px #000a,inset 0 1px #ffffff2e;outline:1.5px dashed #d9a877a8;outline-offset:-5px}
+.window input{flex:1;height:56px;padding:0 18px;border:0;border-radius:8px;background:#23130a;box-shadow:inset 0 3px 10px #000c;color:#FFCB74;font:500 19px 'DM Sans',sans-serif}
+.window input::placeholder{color:#e2ad6d}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:10px 0 2px}
+.chips button{min-height:44px;padding:0 4px;border:0;background:none;color:#F5F0E8;font:500 15px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline #C9A84C80;text-underline-offset:6px}
+.chips button:hover{color:#E8C97A}
+.small{font-size:14px;color:#d9d4c6;margin-inline:auto}
 
-/* VIDEO CENTERPIECE */
-.video-centerpiece{
-position:relative;
-width:100%;
-height:70vh;
-overflow:hidden;
-background:#0D1208;
-}
-.video-centerpiece video{
-width:100%;height:100%;
-object-fit:cover;object-position:center;
-display:block;
-position:relative;
-z-index:1;
-}
-.video-centerpiece .video-fallback{
-position:absolute;inset:0;
-background-image:url(‘og-image.jpg’);
-background-size:cover;background-position:center;
-z-index:0;
-}
-.video-fade-bottom{
-position:absolute;bottom:0;left:0;right:0;
-height:40%;
-background:linear-gradient(to bottom,transparent,#0D1208);
-z-index:2;pointer-events:none;
-}
-.video-fade-top{
-position:absolute;top:0;left:0;right:0;
-height:25%;
-background:linear-gradient(to top,transparent,rgba(13,18,8,0.7));
-z-index:2;pointer-events:none;
-}
+.film{background:#080b05}
+.film video{display:block;width:100%;aspect-ratio:16/9;max-height:92vh;object-fit:cover;background:#0D1208}
 
-/* HERO TEXT — below video */
-.hero-text{
-background:#0D1208;
-text-align:center;
-padding:48px 24px 80px;
-position:relative;
-}
-.hero-text::before{
-content:’’;
-position:absolute;
-top:-2px;left:0;right:0;height:2px;
-background:#0D1208;
-}
-.hero-eyebrow{
-font-family:‘DM Sans’,sans-serif;
-font-size:0.72rem;letter-spacing:0.35em;text-transform:uppercase;
-color:#C9A84C;margin-bottom:20px;opacity:0.9;
-}
-.hero-h1{
-font-family:‘Playfair Display’,serif;
-font-size:clamp(4rem,10vw,8.5rem);
-font-weight:900;line-height:0.9;
-color:#F5F0E8;margin-bottom:28px;
-animation:fadeUp 0.9s ease 0.2s both;
-}
-.hero-h1 em{font-style:italic;color:#C9A84C;}
-.hero-desc{
-font-family:‘Cormorant Garamond’,serif;
-font-size:clamp(1.2rem,2.3vw,1.55rem);
-font-weight:300;font-style:italic;
-color:rgba(245,240,232,0.8);
-max-width:640px;margin:0 auto 16px;line-height:1.65;
-animation:fadeUp 0.9s ease 0.4s both;
-}
-.hero-tagline{
-font-family:‘Playfair Display’,serif;
-font-size:clamp(1rem,1.8vw,1.25rem);
-font-style:italic;color:#C9A84C;
-margin-bottom:48px;opacity:0.95;
-animation:fadeUp 0.9s ease 0.5s both;
-}
-.hero-form{
-display:flex;max-width:480px;margin:0 auto 16px;
-animation:fadeUp 0.9s ease 0.6s both;
-}
-.hero-form input{
-flex:1;padding:17px 22px;
-background:rgba(245,240,232,0.06);
-border:1px solid rgba(201,168,76,0.45);border-right:none;
-color:#F5F0E8;font-family:‘DM Sans’,sans-serif;font-size:0.9rem;outline:none;
-transition:border-color 0.3s;
-}
-.hero-form input:focus{border-color:#C9A84C;}
-.hero-form input::placeholder{color:rgba(245,240,232,0.35);}
-.hero-form button{
-padding:17px 32px;background:#C9A84C;
-border:1px solid #C9A84C;color:#0D1208;
-font-family:‘DM Sans’,sans-serif;font-size:0.72rem;
-font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
-cursor:pointer;white-space:nowrap;transition:all 0.3s;
-}
-.hero-form button:hover{background:#E8C97A;}
-.hero-note{
-font-size:0.72rem;color:rgba(245,240,232,0.35);
-letter-spacing:0.05em;
-animation:fadeUp 0.9s ease 0.7s both;
-}
+.say3{padding:clamp(72px,10vw,132px) 0}
+.say3 .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 64px;align-items:end;margin-bottom:56px}
+.say3 .lead p{font-size:19px}
+#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#kinds canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background:#2a1c0c}
 
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.join{position:relative;overflow:hidden;background:#0D1208}
+.join img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:46% 40%}
+.join::before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#0D1208 40%,#0D1208b3 54%,#0D120800 74%),linear-gradient(#0D1208,#0D120800 14%,#0D120800 86%,#0D1208)}
+.join .t{position:relative;z-index:2;max-width:480px;padding:clamp(72px,10vw,132px) 0}
+.join form{display:grid;gap:18px;margin-top:32px}
+.join label{display:grid;gap:7px;font-weight:500}
+.join input,.join select{width:100%;min-height:56px;padding:0 16px;border:1px solid #C9A84C8c;border-radius:8px;background:#161d11;color:#F5F0E8;font:16px 'DM Sans',sans-serif}
+.join input::placeholder{color:#b9b6a8}
+.join .small{margin:0}
+#out{min-height:1.6em;color:#E8C97A;font-weight:500}
 
-/* FEATURES */
-.features-section{
-background:#0D1208;padding:90px 24px;text-align:center;
-border-top:1px solid rgba(201,168,76,0.08);
+.status{padding:72px 0 80px}
+.status .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px 72px}
+.status h3{margin:0 0 12px;font-size:32px}
+.status p+p{margin-top:12px}
+footer{padding:30px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 40px)}
+ #stage{max-height:820px}.top{top:88px;inset-inline:16px}h1 em{display:block}
+ .say{inset-inline:14px;bottom:14px}.window{flex-direction:column}.window input{flex:none}
+ .chips{gap:0 18px}
+ .film video{aspect-ratio:9/16;max-height:none}
+ .say3 .lead,.status .wrap{grid-template-columns:minmax(0,1fr)}
+ #kinds{grid-template-columns:minmax(0,1fr);gap:36px}
+ .join img{position:relative;width:100%;height:auto;aspect-ratio:1/1;display:block}
+ .join::before{inset:0 0 auto;aspect-ratio:1/1;background:linear-gradient(#0D1208,#0D120800 16%,#0D120800 66%,#0D1208)}
+ .join .t{padding:8px 0 64px}
 }
-.section-label{
-font-size:0.68rem;letter-spacing:0.35em;text-transform:uppercase;
-color:#C9A84C;margin-bottom:16px;font-family:‘DM Sans’,sans-serif;
-}
-.section-title{
-font-family:‘Playfair Display’,serif;
-font-size:clamp(2.2rem,5vw,3.5rem);font-weight:700;
-color:#F5F0E8;margin-bottom:60px;line-height:1.15;
-}
-.section-title em{font-style:italic;color:#C9A84C;}
-.features-grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:1px;max-width:960px;margin:0 auto;
-background:rgba(201,168,76,0.1);
-}
-.feature{
-background:#0D1208;padding:48px 34px;text-align:left;
-opacity:0;transform:translateY(20px);
-transition:opacity 0.6s ease,transform 0.6s ease,background 0.3s;
-}
-.feature:hover{background:#111A0F;}
-.feature-num{
-font-family:‘Playfair Display’,serif;
-font-size:2.8rem;font-weight:900;font-style:italic;
-color:rgba(201,168,76,0.18);margin-bottom:18px;line-height:1;
-}
-.feature-title{
-font-family:‘Playfair Display’,serif;
-font-size:1.2rem;font-weight:700;
-color:#F5F0E8;margin-bottom:12px;
-}
-.feature-desc{font-size:0.9rem;color:rgba(245,240,232,0.55);line-height:1.7;}
-
-/* IMAGE SECTIONS */
-.img-section{position:relative;overflow:hidden;}
-.img-full{width:100%;display:block;max-height:78vh;object-fit:cover;object-position:center;}
-.img-caption{
-position:absolute;bottom:0;left:0;right:0;
-padding:80px 48px 52px;
-background:linear-gradient(to top,rgba(13,18,8,0.97) 0%,rgba(13,18,8,0.3) 60%,transparent 100%);
-text-align:center;
-}
-.img-caption-text{
-font-family:‘Playfair Display’,serif;
-font-size:clamp(1.6rem,4vw,2.8rem);
-font-weight:700;font-style:italic;
-color:#F5F0E8;margin-bottom:10px;
-}
-.img-caption-sub{
-font-family:‘DM Sans’,sans-serif;
-font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;
-color:#C9A84C;opacity:0.85;
-}
-
-/* LED SHOWCASE */
-.led-section{background:#111A0F;padding:90px 24px;}
-.led-grid{
-display:grid;grid-template-columns:1fr 1fr;
-gap:2px;max-width:900px;margin:52px auto 0;
-background:rgba(201,168,76,0.08);
-}
-.led-card{
-background:#0D1208;padding:44px 34px;
-opacity:0;transform:translateY(20px);
-transition:opacity 0.6s ease,transform 0.6s ease;
-}
-.led-label{
-font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
-color:rgba(245,240,232,0.35);margin-bottom:16px;
-font-family:‘DM Sans’,sans-serif;
-}
-.led-display{
-font-family:‘Courier New’,monospace;
-font-size:clamp(0.95rem,2vw,1.3rem);
-font-weight:700;letter-spacing:0.08em;
-padding:11px 20px;
-background:rgba(0,0,0,0.55);
-border:1px solid rgba(201,168,76,0.25);
-display:inline-block;margin-bottom:16px;
-}
-.led-gold{color:#E8C97A;}
-.led-green{color:#7AE87A;}
-.led-blue{color:#7AB8E8;}
-.led-desc{font-family:‘Cormorant Garamond’,serif;font-size:1.05rem;color:rgba(245,240,232,0.6);line-height:1.6;}
-
-/* CTA */
-.cta-section{
-background:#0D1208;padding:130px 24px;text-align:center;
-position:relative;overflow:hidden;
-}
-.cta-section::before{
-content:’’;position:absolute;inset:0;
-background:radial-gradient(ellipse at center,rgba(201,168,76,0.07) 0%,transparent 65%);
-}
-.cta-tagline{
-font-family:‘Playfair Display’,serif;
-font-size:clamp(2.2rem,5.5vw,4rem);
-font-weight:900;font-style:italic;
-color:#C9A84C;margin-bottom:22px;position:relative;
-}
-.cta-sub{
-font-family:‘Cormorant Garamond’,serif;
-font-size:clamp(1.1rem,2vw,1.4rem);font-weight:300;
-color:rgba(245,240,232,0.6);
-max-width:580px;margin:0 auto 56px;line-height:1.6;position:relative;
-}
-.cta-form{display:flex;max-width:480px;margin:0 auto 16px;position:relative;}
-.cta-form input{
-flex:1;padding:18px 22px;
-background:rgba(245,240,232,0.05);
-border:1px solid rgba(201,168,76,0.35);border-right:none;
-color:#F5F0E8;font-family:‘DM Sans’,sans-serif;font-size:0.9rem;outline:none;
-}
-.cta-form input::placeholder{color:rgba(245,240,232,0.3);}
-.cta-form button{
-padding:18px 34px;background:#C9A84C;
-border:1px solid #C9A84C;color:#0D1208;
-font-family:‘DM Sans’,sans-serif;font-size:0.72rem;
-font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
-cursor:pointer;white-space:nowrap;transition:all 0.3s;position:relative;
-}
-.cta-form button:hover{background:#E8C97A;}
-.cta-note{font-size:0.72rem;color:rgba(245,240,232,0.25);position:relative;}
-
-/* PARTNERSHIP */
-.partner-section{
-background:#111A0F;padding:72px 24px;text-align:center;
-border-top:1px solid rgba(201,168,76,0.1);
-}
-.partner-title{
-font-family:‘Playfair Display’,serif;
-font-size:1.6rem;font-weight:700;
-color:#F5F0E8;margin-bottom:14px;
-}
-.partner-desc{
-font-size:0.92rem;color:rgba(245,240,232,0.5);
-max-width:580px;margin:0 auto 32px;line-height:1.7;
-}
-.partner-btn{
-display:inline-block;padding:15px 40px;
-border:1px solid rgba(201,168,76,0.5);
-color:#C9A84C;text-decoration:none;
-font-family:‘DM Sans’,sans-serif;
-font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;
-transition:all 0.3s;
-}
-.partner-btn:hover{background:rgba(201,168,76,0.1);}
-
-/* FOOTER */
-footer{
-background:#080D06;padding:44px 24px;text-align:center;
-border-top:1px solid rgba(201,168,76,0.08);
-}
-.footer-logo{font-family:‘Playfair Display’,serif;font-size:1.4rem;color:#C9A84C;margin-bottom:8px;}
-.footer-parent{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.25);margin-bottom:20px;}
-.footer-links{display:flex;justify-content:center;gap:28px;margin-bottom:22px;flex-wrap:wrap;}
-.footer-links a{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.3);text-decoration:none;transition:color 0.3s;}
-.footer-links a:hover{color:#C9A84C;}
-.footer-legal{font-size:0.68rem;color:rgba(245,240,232,0.18);line-height:1.8;}
-
-/* RESPONSIVE */
-@media(max-width:640px){
-nav{padding:16px 20px;}
-.nav-logo{font-size:1.3rem;}
-.video-centerpiece{height:50vh;}
-.hero-form,.cta-form{flex-direction:column;}
-.hero-form input,.cta-form input{border-right:1px solid rgba(201,168,76,0.45);border-bottom:none;}
-.led-grid{grid-template-columns:1fr;}
-.features-grid{grid-template-columns:1fr;}
-.img-caption{padding:40px 20px 28px;}
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-
 </head>
 <body>
+<nav><div class="wrap"><b>ChattyCover</b><a href="#join">Join the waitlist</a></div></nav>
 
-<!-- NAV -->
-
-<nav>
-  <a class="nav-logo" href="#">ChattyCover</a>
-  <a href="#waitlist" class="nav-btn">Join Waitlist</a>
-</nav>
-
-<!-- VIDEO CENTERPIECE -->
-
-<div class="video-centerpiece">
-  <div class="video-fallback"></div>
-  <video autoplay muted loop playsinline>
-    <source src="hero.mp4" type="video/mp4">
-  </video>
-  <div class="video-fade-top"></div>
-  <div class="video-fade-bottom"></div>
-</div>
-
-<!-- HERO TEXT -->
-
-<div class="hero-text">
-  <p class="hero-eyebrow">Patented Golf Technology &nbsp;·&nbsp; Coming Soon</p>
-  <h1 class="hero-h1">Make It<br><em>Visible.</em></h1>
-  <p class="hero-desc">The world's first smart LED golf club head cover — your stats, course info, and a little friendly trash talk, right on your bag.</p>
-  <p class="hero-tagline">"Your Game On Display."</p>
-  <form class="hero-form" onsubmit="handleSubmit(event,'hero-btn')">
-    <input type="email" placeholder="Your email address" required>
-    <button type="submit" id="hero-btn">Join the Waitlist</button>
-  </form>
-  <p class="hero-note">No spam. Just first access when we launch.</p>
-</div>
-
-<!-- FEATURES -->
-
-<section class="features-section">
-  <p class="section-label">The Invention</p>
-  <h2 class="section-title">Your game has a story.<br><em>Now it has a voice.</em></h2>
-  <div class="features-grid">
-    <div class="feature">
-      <div class="feature-num">01</div>
-      <h3 class="feature-title">App Sync</h3>
-      <p class="feature-desc">Connects seamlessly with 18Birdies and leading golf apps. Your stats, scores, and course data displayed automatically — no phone required.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">02</div>
-      <h3 class="feature-title">Live Match Stats</h3>
-      <p class="feature-desc">Current score, hole info, handicap, personal bests. Your whole group sees who's winning — right on your bag.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">03</div>
-      <h3 class="feature-title">Trash Talk Mode</h3>
-      <p class="feature-desc">Set custom messages that fire automatically after great shots. "Outdriving you again." Golf has never been this entertaining.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-num">04</div>
-      <h3 class="feature-title">Premium Craft</h3>
-      <p class="feature-desc">Genuine pebbled leather. Weather-resistant. Available for mallet putters, drivers, and fairway woods. Built for real rounds.</p>
-    </div>
+<header id="stage">
+  <canvas id="hero" role="img" aria-label="Leather putter cover with an amber display showing your message"></canvas>
+  <div class="top"><h1>Your Game. <em>On Display.</em></h1></div>
+  <div class="say">
+    <form class="window" id="sayform"><input id="msg" name="message" maxlength="40" autocomplete="off" aria-label="Your message" placeholder="Type here. The cover says it."><button class="btn">I want one</button></form>
+    <div class="chips" id="chips"></div>
+    <p class="small">Concept images. ChattyCover is in development and not for sale yet.</p>
   </div>
+</header>
+
+<section class="film" aria-label="Concept film"><hr class="rule"><video id="film" controls muted playsinline loop preload="metadata" aria-label="Concept film: two golf head covers trade messages during a match"></video><hr class="rule"></section>
+
+<section class="say3"><div class="wrap">
+  <div class="lead"><h2>Every round has a story. <em>Now it's on display.</em></h2><p>Picture a slim amber display behind a stitched window in the leather. You send the words from your phone. The bag does the talking.</p></div>
+  <div id="kinds"></div>
+</div></section>
+
+<section class="join" id="join">
+  <img src="driver.jpg" alt="Concept image of a cognac leather driver cover with ChattyCover lit on its display">
+  <div class="wrap"><div class="t"><div class="bar"></div><h2>Help us make <em>the first one.</em></h2>
+  <form id="joinform">
+    <label>Email<input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>What would you pay for one?<select id="price" name="price"><option value="">Choose one (optional)</option><option>Up to $60</option><option>Up to $100</option><option>Up to $150</option><option>More than $150</option><option>I just like the idea</option></select></label>
+    <button class="btn">Join the waitlist</button>
+    <p id="out" role="status"></p>
+    <p class="small">We only email you about ChattyCover. The message you typed is saved with your signup.</p>
+  </form></div></div>
 </section>
 
-<!-- IMAGE 1 -->
+<hr class="rule">
+<section class="status"><div class="wrap">
+  <div><h3>Where it stands</h3><p>ChattyCover is a design concept with a patent pending. The first version is planned around messages you send yourself. Syncing scores from golf apps is a goal for later, and no app partnership is in place.</p></div>
+  <div><h3>Make it with us</h3><p>We are looking for a head cover maker, golf brand or creator to build the first run.</p><p><a href="mailto:licensing@chattycover.com">licensing@chattycover.com</a></p></div>
+</div></section>
+<hr class="rule">
+<footer><div class="wrap"><span>© 2026 Silo Blu LLC</span><a href="https://www.instagram.com/chattycover/">Instagram @chattycover</a><a href="mailto:hello@chattycover.com">hello@chattycover.com</a></div></footer>
 
-<div class="img-section">
-  <img class="img-full" src="product-shot-1.jpg" alt="ChattyCover putter cover showing EAGLE PB 68 on LED display">
-  <div class="img-caption">
-    <p class="img-caption-text">"Eagle. Personal best. Witnessed."</p>
-    <p class="img-caption-sub">Every milestone — displayed in real time</p>
-  </div>
-</div>
-
-<!-- LED SHOWCASE -->
-
-<section class="led-section">
-  <div style="text-align:center">
-    <p class="section-label">See It In Action</p>
-    <h2 class="section-title" style="margin-bottom:0">Every moment.<br><em>Announced.</em></h2>
-  </div>
-  <div class="led-grid">
-    <div class="led-card">
-      <p class="led-label">After sinking a birdie putt</p>
-      <div class="led-display led-green">BIRDIE! &nbsp;·&nbsp; PB: 68</div>
-      <p class="led-desc">Your personal best, front and center. No need to say a word.</p>
-    </div>
-    <div class="led-card">
-      <p class="led-label">Off the tee box</p>
-      <div class="led-display led-gold">OUTDRIVING YOU AGAIN</div>
-      <p class="led-desc">Set your own trash talk messages. The cover does the talking.</p>
-    </div>
-    <div class="led-card">
-      <p class="led-label">Match play status</p>
-      <div class="led-display led-blue">1 UP &nbsp;·&nbsp; HOLE 14</div>
-      <p class="led-desc">Live match position synced from your app. Everyone can see who's up.</p>
-    </div>
-    <div class="led-card">
-      <p class="led-label">Hole information</p>
-      <div class="led-display led-gold">WHITE: 374 YDS</div>
-      <p class="led-desc">Course data displayed automatically. Less time on your phone, more time playing.</p>
-    </div>
-  </div>
-</section>
-
-<!-- IMAGE 2 -->
-
-<div class="img-section">
-  <img class="img-full" src="product-shot-2.jpg" alt="ChattyCover putter cover showing EAGLE PB 68 on LED display">
-  <div class="img-caption">
-    <p class="img-caption-text">"1 Up. Hole 14. Your move."</p>
-    <p class="img-caption-sub">Match play stats — live, on your bag</p>
-  </div>
-</div>
-
-<!-- CTA -->
-
-<section class="cta-section" id="waitlist">
-  <p class="section-label" style="position:relative">Be First</p>
-  <h2 class="cta-tagline">"Your Game On Display."</h2>
-  <p class="cta-sub">Join the waitlist for early access, exclusive launch pricing, and updates on ChattyCover's journey to the course.</p>
-  <form class="cta-form" onsubmit="handleSubmit(event,'cta-btn')">
-    <input type="email" placeholder="Your email address" required>
-    <button type="submit" id="cta-btn">Count Me In</button>
-  </form>
-  <p class="cta-note">No spam, ever. Unsubscribe anytime.</p>
-</section>
-
-<!-- PARTNERSHIP -->
-
-<section class="partner-section">
-  <h3 class="partner-title">Industry & Licensing Inquiries</h3>
-  <p class="partner-desc">ChattyCover is currently entertaining limited licensing and integration partnerships for the 2026–2027 season. Protected under USPTO Patent Filing, February 2026.</p>
-  <a href="mailto:licensing@chattycover.com" class="partner-btn">Get In Touch</a>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="footer-logo">ChattyCover</div>
-  <div class="footer-parent">A Silo Blu LLC Company</div>
-  <div class="footer-links">
-    <a href="mailto:hello@chattycover.com">hello@chattycover.com</a>
-    <a href="mailto:licensing@chattycover.com">Licensing</a>
-    <a href="#">Instagram</a>
-    <a href="#">Privacy</a>
-  </div>
-  <p class="footer-legal">
-    © 2026 ChattyCover. All rights reserved. Patent pending.<br>
-    USPTO Provisional Filing February 2026. All trademarks reserved.<br>
-    ChattyCover is a product of Silo Blu LLC.
-  </p>
-</footer>
-
+<script src="led.js"></script>
 <script>
-function handleSubmit(e, btnId) {
-  e.preventDefault();
-  var btn = document.getElementById(btnId);
-  var inp = e.target.querySelector('input');
-  var orig = btn.textContent;
-  btn.textContent = 'Sending...';
-  btn.disabled = true;
-  fetch('https://formspree.io/f/mpqoqknb', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-    body: JSON.stringify({email: inp.value})
-  })
-  .then(function(res) {
-    if (res.ok) {
-      btn.textContent = "You're on the list!";
-      btn.style.background = '#2D4A30';
-      btn.style.borderColor = '#2D4A30';
-      btn.style.color = '#F5F0E8';
-      inp.value = '';
-      inp.placeholder = "Thanks! We'll be in touch.";
-      setTimeout(function(){
-        btn.textContent = orig;
-        btn.style.background = '';
-        btn.style.borderColor = '';
-        btn.style.color = '';
-        btn.disabled = false;
-        inp.placeholder = 'Your email address';
-      }, 4000);
-    } else {
-      btn.textContent = 'Try again';
-      btn.disabled = false;
-    }
-  })
-  .catch(function() {
-    btn.textContent = 'Try again';
-    btn.disabled = false;
-  });
+{
+const $=i=>document.getElementById(i);
+const QUAD=[[320,586],[766,529],[803,587],[358,658]],COLS=66;
+const canvas=$('hero'),ctx=canvas.getContext('2d'),photo=new Image();
+const demo=['NICE LAYUP','1 UP','LUCKY PUTT','STILL AWAY','PB: 68'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let typed='',t0=performance.now(),last='';
+const current=now=>typed||demo[still?0:Math.floor(now/2600)%demo.length];
+function paint(now){
+  requestAnimationFrame(paint);
+  if(!photo.naturalWidth)return;
+  const r=canvas.getBoundingClientRect();if(r.bottom<0)return;
+  const text=current(now),w=ChattyLED.width(text),long=w>COLS-2;
+  const step=long&&!still?Math.floor((now-t0)/45)%(w+COLS):-1;
+  const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  const key=[text,step,W,H].join('|');if(key===last)return;last=key;
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  // desktop shows both covers under the headline; phones close in on yours
+  const wide=r.width>560,s=wide?Math.max(W/photo.width,H/photo.height):Math.max(W/590,H/photo.height*1.13);
+  const vw=W/s,vh=H/s,cx=Math.min(Math.max(wide?(r.width>1000?768:590):562,vw/2),photo.width-vw/2),cy=Math.min(Math.max(wide?512:1024,vh/2),photo.height-vh/2);
+  ctx.setTransform(s,0,0,s,W/2-cx*s,H/2-cy*s);ctx.imageSmoothingQuality='high';ctx.drawImage(photo,0,0);
+  ChattyLED.draw(ctx,QUAD,{text,cols:COLS,k:1,fs:s,scroll:long?(still?COLS:step):null});
+  // second cover stays dark until yours speaks
+  ChattyLED.draw(ctx,[[945,411],[1283,418],[1279,475],[936,466]],{text:typed?'...':'',cols:COLS,k:1,fs:s});
 }
+photo.src='two-covers.jpg';requestAnimationFrame(paint);
+$('msg').addEventListener('input',e=>{typed=e.target.value.trim();t0=performance.now()});
+for(const c of ['Nice layup','Scoreboard','Still away','You buy lunch']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('msg').value=c;$('msg').dispatchEvent(new Event('input',{bubbles:true}))};$('chips').append(b)}
+$('sayform').addEventListener('submit',e=>{e.preventDefault();$('join').scrollIntoView();$('email').focus({preventScroll:true})});
 
-var observer = new IntersectionObserver(function(entries){
-  entries.forEach(function(el){
-    if(el.isIntersecting){
-      el.target.style.opacity='1';
-      el.target.style.transform='translateY(0)';
-    }
-  });
-},{threshold:0.1});
-document.querySelectorAll('.feature,.led-card').forEach(function(el){
-  observer.observe(el);
-});
+const film=$('film'),phone=matchMedia('(max-width:760px)');
+const pick=()=>{const n=phone.matches?'film-vertical':'film-landscape';film.poster=n+'.jpg';film.src=n+'.mp4'};
+pick();phone.addEventListener('change',pick);
+if(!still){const filmIO=new IntersectionObserver(([e])=>{e.isIntersecting?film.play().catch(()=>{}):film.pause()},{threshold:.35});filmIO.observe(film)}
+
+// photo, display window, view centre and width, columns, message, title, text
+const kinds=[
+ ['two-covers.jpg',[[945,411],[1283,418],[1279,475],[936,466]],1112,446,500,66,'LUCKY PUTT','The banter','Your own lines, sent when they sting the most.'],
+ ['driver.jpg',[[585,427],[862,411],[870,466],[594,484]],728,446,430,50,'PB: 68','The bragging','A birdie, a personal best, a par save nobody saw.'],
+ ['two-covers.jpg',QUAD,562,592,660,66,'1 UP','The score','Where the match stands, so nobody has to ask.']];
+const cells=kinds.map(k=>{const d=document.createElement('div'),c=document.createElement('canvas'),H=document.createElement('h3'),P=document.createElement('p'),im=new Image();c.setAttribute('role','img');c.setAttribute('aria-label','Head cover display reading '+k[6]);H.textContent=k[7];P.textContent=k[8];d.append(c,H,P);$('kinds').append(d);im.onload=()=>drawKind(c,k,im);im.src=k[0];return[c,k,im]});
+function drawKind(c,[,q,cx,cy,vw,cols,text],im){if(!im.naturalWidth||!c.clientWidth)return;const w=c.width=Math.round(c.clientWidth*Math.min(devicePixelRatio||1,2)),h=c.height=Math.round(w*.75),s=w/vw,g=c.getContext('2d');g.setTransform(s,0,0,s,w/2-cx*s,h/2-cy*s);g.imageSmoothingQuality='high';g.drawImage(im,0,0);ChattyLED.draw(g,q,{text,cols,k:1,fs:s});g.setTransform(1,0,0,1,0,0);const v=g.createRadialGradient(w/2,h/2,h*.4,w/2,h/2,w*.68);v.addColorStop(0,'rgba(13,18,8,0)');v.addColorStop(1,'rgba(13,18,8,.7)');g.fillStyle=v;g.fillRect(0,0,w,h)}
+const kindsRO=new ResizeObserver(()=>cells.forEach(([c,k,im])=>drawKind(c,k,im)));kindsRO.observe($('kinds'));
+
+$('joinform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,out=$('out'),b=f.querySelector('button');
+  b.disabled=true;out.textContent='Sending';
+  try{const r=await fetch('https://formspree.io/f/mpqoqknb',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:$('email').value,price:$('price').value,message:$('msg').value,source:new URLSearchParams(location.search).get('from')||'direct'})});
+    if(!r.ok)throw 0;f.reset();out.textContent="You're on the list. Thank you."}
+  catch{out.textContent='That did not go through. Please try again, or email hello@chattycover.com.'}
+  b.disabled=false});
+}
 </script>
-
 </body>
 </html>
