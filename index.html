@@ -61,6 +61,21 @@ nav a{display:inline-flex;align-items:center;min-height:44px;color:#F5F0E8;font-
 #kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 #kinds canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background:#2a1c0c}
 
+.app{padding:clamp(72px,10vw,120px) 0;background:linear-gradient(#0D1208,#1C2B1E 22%,#1C2B1E 78%,#0D1208)}
+.app .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 64px;align-items:end;margin-bottom:40px}
+.app .lead p{font-size:19px}
+.shot{position:relative;border-radius:12px;overflow:hidden;background:#2a1c0c}
+.shot canvas{display:block;width:100%;aspect-ratio:16/8.4}
+.phone{position:absolute;right:28px;bottom:28px;width:212px;padding:18px 18px 20px;border-radius:26px;background:#10160de8;border:1px solid #C9A84C8c;box-shadow:0 16px 44px #000a}
+.phone b{display:block;font:900 34px/1.1 'Playfair Display',Georgia,serif;color:#F5F0E8;margin:8px 0 2px}
+.phone span{display:block;font-size:14px;line-height:1.45;color:#d9d4c6}
+.phone .k{color:#E8C97A;font-weight:700;margin-bottom:2px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:18px 0 26px}
+.steps button{padding:16px 0 6px;border:0;border-top:3px solid #F5F0E833;background:none;color:#F5F0E8;font:500 16px/1.45 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.steps button b{display:block;font:700 21px/1.2 'Playfair Display',Georgia,serif;margin-bottom:4px}
+.steps button[aria-pressed=true]{border-color:#E8C97A}.steps button[aria-pressed=true] b{color:#E8C97A}
+.app .small{margin:0;max-width:80ch}
+
 .join{position:relative;overflow:hidden;background:#0D1208}
 .join img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:46% 40%}
 .join::before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#0D1208 40%,#0D1208b3 54%,#0D120800 74%),linear-gradient(#0D1208,#0D120800 14%,#0D120800 86%,#0D1208)}
@@ -87,6 +102,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .film video{width:100%;aspect-ratio:9/16}
  .say3 .lead,.status .wrap{grid-template-columns:minmax(0,1fr)}
  #kinds{grid-template-columns:minmax(0,1fr);gap:36px}
+ .app .lead{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{border-radius:12px 12px 0 0}.shot canvas{aspect-ratio:4/3.3}.phone{position:static;width:auto;border-radius:0;border-width:1px 0 0;padding:14px 18px 16px}.phone b{font-size:28px;margin:4px 0 0}
  .join img{position:relative;width:100%;height:auto;aspect-ratio:1/1;display:block}
  .join::before{inset:0 0 auto;aspect-ratio:1/1;background:linear-gradient(#0D1208,#0D120800 16%,#0D120800 66%,#0D1208)}
  .join .t{padding:8px 0 64px}
@@ -114,6 +130,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div id="kinds"></div>
 </div></section>
 
+<!-- app -->
+<section class="app"><div class="wrap">
+  <div class="lead"><h2>Add a golf app, <em>and it could follow your round.</em></h2><p>This is where we want to take it. Your golf app already tracks distance, putts and score. ChattyCover would put them on the bag.</p></div>
+  <div class="shot"><canvas id="shot" role="img"></canvas><div class="phone"><span class="k">Your golf app</span><span id="pt"></span><b id="pv"></b><span id="pn"></span></div></div>
+  <div class="steps" id="steps"></div>
+  <p class="small">Concept only, with sample numbers. App sync is not built yet, and ChattyCover is not affiliated with any golf app.</p>
+</div></section>
+<!-- /app -->
 <section class="join" id="join">
   <img src="driver.jpg" alt="Concept image of a cognac leather driver cover with ChattyCover lit on its display">
   <div class="wrap"><div class="t"><div class="bar"></div><h2>Help us make <em>the first one.</em></h2>
@@ -186,6 +210,26 @@ const cells=kinds.map(k=>{const d=document.createElement('div'),c=document.creat
 function drawKind(c,[,q,cx,cy,vw,cols,text],im){if(!im.naturalWidth||!c.clientWidth)return;const w=c.width=Math.round(c.clientWidth*Math.min(devicePixelRatio||1,2)),h=c.height=Math.round(w*.75),s=w/vw,g=c.getContext('2d');g.setTransform(s,0,0,s,w/2-cx*s,h/2-cy*s);g.imageSmoothingQuality='high';g.drawImage(im,0,0);ChattyLED.draw(g,q,{text,cols,k:1,fs:s});g.setTransform(1,0,0,1,0,0);const v=g.createRadialGradient(w/2,h/2,h*.4,w/2,h/2,w*.68);v.addColorStop(0,'rgba(13,18,8,0)');v.addColorStop(1,'rgba(13,18,8,.7)');g.fillStyle=v;g.fillRect(0,0,w,h)}
 const kindsRO=new ResizeObserver(()=>cells.forEach(([c,k,im])=>drawKind(c,k,im)));kindsRO.observe($('kinds'));
 
+/* app */
+// one hole, start to finish: photo, window, view centre and width, columns, cover text, step title, step text, phone lines
+const DRV=['driver.jpg',[[585,427],[862,411],[870,466],[594,484]],700,430,900,58],PUT=['two-covers.jpg',QUAD,610,600,980,66];
+const hole=[
+ [DRV,'389 YDS','On the tee','The driver cover shows the hole.','Hole 14, par 4','389 yds','From your tees'],
+ [DRV,'148 TO GO','After the drive','It counts down to your next shot.','Hole 14, shot 2','148 yds','To the middle of the green'],
+ [PUT,'PUTTS: 26','On the green','The putter cover keeps the putt count.','Hole 14, green','26 putts','So far this round'],
+ [PUT,'+3 THRU 14','Walking off','Then it posts your score.','Hole 14 complete','+3','Through 14 holes']];
+const pics={};let at=0,held=still,seen=false;
+for(const f of ['driver.jpg','two-covers.jpg']){pics[f]=new Image();pics[f].onload=()=>showStep(at);pics[f].src=f}
+const stepButtons=hole.map((h,i)=>{const b=document.createElement('button'),t=document.createElement('b');b.type='button';t.textContent=h[2];b.append(t,h[3]);b.onclick=()=>{held=true;showStep(i)};$('steps').append(b);return b});
+function showStep(i){at=i;const [[f,q,cx,cy,vw,cols],text,,,a,v,n]=hole[i],c=$('shot'),im=pics[f];stepButtons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('pt').textContent=a;$('pv').textContent=v;$('pn').textContent=n;c.setAttribute('aria-label','Concept image: head cover display reading '+text);
+ if(!im.naturalWidth||!c.clientWidth)return;const d=Math.min(devicePixelRatio||1,2),w=c.width=Math.round(c.clientWidth*d),h=c.height=Math.round(c.clientHeight*d),small=c.clientWidth<700,s=Math.max(w/(small?vw*.62:vw),h/im.naturalHeight),W2=w/s/2,H2=h/s/2;
+ const wx=(q[0][0]+q[2][0])/2,X=Math.min(Math.max(small?wx:cx+W2*.12,W2),im.naturalWidth-W2),Y=Math.min(Math.max(cy,H2),im.naturalHeight-H2),g=c.getContext('2d');
+ g.setTransform(s,0,0,s,w/2-X*s,h/2-Y*s);g.imageSmoothingQuality='high';g.drawImage(im,0,0);ChattyLED.draw(g,q,{text,cols,k:1,fs:s});if(f==='two-covers.jpg')ChattyLED.draw(g,[[945,411],[1283,418],[1279,475],[936,466]],{text:'',cols:66,k:1,fs:s});
+ g.setTransform(1,0,0,1,0,0);const G=g.createRadialGradient(w/2,h/2,h*.45,w/2,h/2,w*.66);G.addColorStop(0,'rgba(13,18,8,0)');G.addColorStop(1,'rgba(13,18,8,.72)');g.fillStyle=G;g.fillRect(0,0,w,h)}
+const shotRO=new ResizeObserver(()=>showStep(at));shotRO.observe($('shot'));
+const shotIO=new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.4});shotIO.observe($('shot'));
+setInterval(()=>{if(seen&&!held&&!document.hidden)showStep((at+1)%hole.length)},3400);
+/* /app */
 $('joinform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,out=$('out'),b=f.querySelector('button');
   b.disabled=true;out.textContent='Sending';
   try{const r=await fetch('https://formspree.io/f/mpqoqknb',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:$('email').value,price:$('price').value,message:$('msg').value,source:new URLSearchParams(location.search).get('from')||'direct'})});
