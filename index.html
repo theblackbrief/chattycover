@@ -50,7 +50,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px;color:#F5F0E8;font-
 .small{font-size:14px;color:#d9d4c6;margin-inline:auto}
 
 .film{background:#080b05}
-.film video{display:block;width:100%;aspect-ratio:16/9;max-height:92vh;object-fit:cover;background:#0D1208}
+.film video{display:block;width:min(100%,(100svh - 120px)*16/9);height:auto;aspect-ratio:16/9;margin-inline:auto;object-fit:contain;background:#0D1208;cursor:pointer}
+.film .ctl{display:flex;justify-content:center;gap:28px;padding:4px 0}
+.film .ctl button{min-height:44px;padding:0 4px;border:0;background:none;color:#F5F0E8;font:500 15px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline #C9A84C80;text-underline-offset:6px}
+.film .ctl button:hover{color:#E8C97A}
 
 .say3{padding:clamp(72px,10vw,132px) 0}
 .say3 .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 64px;align-items:end;margin-bottom:56px}
@@ -81,7 +84,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  #stage{max-height:820px}.top{top:88px;inset-inline:16px}h1 em{display:block}
  .say{inset-inline:14px;bottom:14px}.window{flex-direction:column}.window input{flex:none}
  .chips{gap:0 18px}
- .film video{aspect-ratio:9/16;max-height:none}
+ .film video{width:100%;aspect-ratio:9/16}
  .say3 .lead,.status .wrap{grid-template-columns:minmax(0,1fr)}
  #kinds{grid-template-columns:minmax(0,1fr);gap:36px}
  .join img{position:relative;width:100%;height:auto;aspect-ratio:1/1;display:block}
@@ -104,7 +107,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
 </header>
 
-<section class="film" aria-label="Concept film"><hr class="rule"><video id="film" controls muted playsinline loop preload="metadata" aria-label="Concept film: two golf head covers trade messages during a match"></video><hr class="rule"></section>
+<section class="film" aria-label="Concept film"><hr class="rule"><video id="film" muted playsinline loop preload="metadata" aria-label="Concept film: two golf head covers trade messages during a match"></video><hr class="rule"><div class="ctl"><button type="button" id="filmplay">Play film</button><button type="button" id="filmfull">Full screen</button></div></section>
 
 <section class="say3"><div class="wrap">
   <div class="lead"><h2>Every round has a story. <em>Now it's on display.</em></h2><p>Picture a slim amber display behind a stitched window in the leather. You send the words from your phone. The bag does the talking.</p></div>
@@ -166,7 +169,13 @@ $('sayform').addEventListener('submit',e=>{e.preventDefault();$('join').scrollIn
 const film=$('film'),phone=matchMedia('(max-width:760px)');
 const pick=()=>{const n=phone.matches?'film-vertical':'film-landscape';film.poster=n+'.jpg';film.src=n+'.mp4'};
 pick();phone.addEventListener('change',pick);
-if(!still){const filmIO=new IntersectionObserver(([e])=>{e.isIntersecting?film.play().catch(()=>{}):film.pause()},{threshold:.35});filmIO.observe(film)}
+// our own buttons sit under the film: built-in controls cover the titles at the bottom of the picture
+let stopped=still;
+const label=()=>{$('filmplay').textContent=film.paused?'Play film':'Pause film'};
+const toggle=()=>{stopped=!film.paused;film.paused?film.play().catch(()=>{}):film.pause()};
+film.addEventListener('play',label);film.addEventListener('pause',label);film.addEventListener('click',toggle);$('filmplay').addEventListener('click',toggle);
+$('filmfull').addEventListener('click',()=>{if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()});
+const filmIO=new IntersectionObserver(([e])=>{if(!e.isIntersecting)film.pause();else if(!stopped)film.play().catch(()=>{})},{threshold:.35});filmIO.observe(film);
 
 // photo, display window, view centre and width, columns, message, title, text
 const kinds=[
