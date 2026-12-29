@@ -170,7 +170,7 @@ let typed='',t0=performance.now(),last='';
 const current=now=>typed||demo[still?0:Math.floor(now/2600)%demo.length];
 function paint(now){
   requestAnimationFrame(paint);
-  if(!photo.naturalWidth)return;
+  if(!photo.complete||!photo.naturalWidth)return;
   const r=canvas.getBoundingClientRect();if(r.bottom<0)return;
   const text=current(now),w=ChattyLED.width(text),long=w>COLS-2;
   const step=long&&!still?Math.floor((now-t0)/45)%(w+COLS):-1;
