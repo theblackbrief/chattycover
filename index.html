@@ -6,230 +6,207 @@
 <title>ChattyCover | Your Game. On Display.</title>
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://chattycover.com/">
-<meta name="description" content="A leather golf head cover with a small display built in. Coming soon. Type a message and see it on the cover.">
+<meta name="description" content="A leather golf head cover with a slim amber display. Your scores, your stories and a little friendly trash talk, right on your bag. Coming soon.">
 <meta property="og:title" content="ChattyCover. Your Game. On Display.">
 <meta property="og:description" content="Every round has a story. Now it's on display. Type a message and see it on the cover.">
 <meta property="og:image" content="https://chattycover.com/og-image.jpg">
 <meta property="og:url" content="https://chattycover.com">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#0D1208;color:#F5F0E8;color-scheme:dark;font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.04;margin:0;font-weight:900;text-wrap:balance}
-em{font-style:italic;font-weight:700;color:#E8C97A}
-h1{font-size:clamp(42px,6.2vw,88px)}
-h2{font-size:clamp(36px,5vw,68px)}
+body{--night:#0D1208;--green:#141F15;--gold:#C9A84C;--lit:#E8C97A;--cream:#F5F0E8;--soft:#c4c1b2;--line:#C9A84C40;margin:0;background:var(--night);color:var(--cream);color-scheme:dark;font:16px/1.65 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5vw,70px);line-height:1.04}
+h2{font-size:clamp(30px,3.2vw,44px);line-height:1.16}
+em{font-style:italic;color:var(--gold)}
 h2 em{display:block}
-h3{font-size:24px;margin:22px 0 6px}
-p{margin:0;max-width:56ch}
-a{color:#E8C97A;text-underline-offset:4px}
-:focus-visible{outline:2px solid #F5F0E8;outline-offset:3px}
-.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-.rule{height:2px;border:0;margin:0;background:linear-gradient(90deg,#C9A84C00,#C9A84C 15%,#C9A84C 85%,#C9A84C00)}
-.bar{width:96px;height:3px;background:#C9A84C;margin:0 0 26px}
-.btn{min-height:56px;padding:0 28px;border:0;border-radius:8px;background:linear-gradient(#E8C97A,#C9A84C);color:#0D1208;font:700 16px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#F0D690}
-nav{position:absolute;inset:0 0 auto;z-index:3;padding:22px 0}
-nav .wrap{display:flex;justify-content:space-between;align-items:center}
-nav b{font:900 26px 'Playfair Display',Georgia,serif;color:#C9A84C}
-nav a{display:inline-flex;align-items:center;min-height:44px;color:#F5F0E8;font-weight:500;text-decoration-color:#C9A84C}
+p{margin:0}
+.voice{font:italic 500 clamp(20px,1.7vw,24px)/1.42 'Cormorant Garamond',Georgia,serif;color:#e6e0d2;text-wrap:balance}
+a{color:var(--lit);text-decoration-color:#C9A84C80;text-underline-offset:5px}
+a:hover{text-decoration-color:currentColor}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.wrap{width:min(1080px,100% - 64px);margin-inline:auto}
+.small{font-size:14px;color:var(--soft)}
+.gold{min-height:52px;padding:0 26px;border:0;background:var(--gold);color:var(--night);font-weight:500;cursor:pointer;white-space:nowrap}
+.gold:hover{background:var(--lit)}
+.line{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:1px solid var(--gold);background:none;color:var(--lit);text-decoration:none;font-size:15px;cursor:pointer}
+.line:hover{background:var(--gold);color:var(--night)}
 
-#stage{position:relative;height:100svh;min-height:640px;max-height:940px;overflow:hidden;background:#2a1c0c}
-#stage canvas{position:absolute;inset:0;width:100%;height:100%}
-#stage::before{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(#0D1208d9,#0D120873 24%,#0D120800 44%,#0D120800 58%,#0D1208d9 84%,#0D1208),radial-gradient(ellipse at 50% 55%,#0D120800 45%,#0D1208a6)}
-.top{position:absolute;z-index:2;top:clamp(92px,13vh,128px);inset-inline:24px;text-align:center;text-shadow:0 2px 30px #0D1208}
-.say{position:absolute;z-index:2;bottom:26px;inset-inline:24px;text-align:center}
-.window{display:flex;gap:8px;max-width:680px;margin:0 auto;padding:9px;border-radius:14px;background:linear-gradient(#7a4a2e,#5a331d);box-shadow:0 14px 40px #000a,inset 0 1px #ffffff2e;outline:1.5px dashed #d9a877a8;outline-offset:-5px}
-.window input{flex:1;height:56px;padding:0 18px;border:0;border-radius:8px;background:#23130a;box-shadow:inset 0 3px 10px #000c;color:#FFCB74;font:500 19px 'DM Sans',sans-serif}
-.window input::placeholder{color:#e2ad6d}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:10px 0 2px}
-.chips button{min-height:44px;padding:0 4px;border:0;background:none;color:#F5F0E8;font:500 15px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline #C9A84C80;text-underline-offset:6px}
-.chips button:hover{color:#E8C97A}
-.small{font-size:14px;color:#d9d4c6;margin-inline:auto}
+nav{position:absolute;inset:0 0 auto;z-index:3;padding:18px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 80px)}
+nav b{font:700 25px 'Playfair Display',Georgia,serif;color:var(--lit);text-shadow:0 1px 14px #0D1208}
+nav .line{background:#0D120873}
+nav .line:hover{background:var(--gold)}
 
-.film{background:#080b05}
-.film video{display:block;width:min(100%,(100svh - 120px)*16/9);height:auto;aspect-ratio:16/9;margin-inline:auto;object-fit:contain;background:#0D1208;cursor:pointer}
-.film .ctl{display:flex;justify-content:center;gap:28px;padding:4px 0}
-.film .ctl button{min-height:44px;padding:0 4px;border:0;background:none;color:#F5F0E8;font:500 15px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline #C9A84C80;text-underline-offset:6px}
-.film .ctl button:hover{color:#E8C97A}
+#scene{position:relative;height:clamp(300px,57svh,620px)}
+#scene canvas{position:absolute;inset:0;width:100%;height:100%}
+#scene video{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
+#scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0D1208c7,#0D120800 26%,#0D120800 60%,#0D1208b8 86%,#0D1208)}
+.open{position:relative;z-index:2;margin-top:-34px;text-align:center}
+.open .voice{max-width:31em;margin:14px auto 0}
+.say{display:flex;max-width:520px;margin:24px auto 0;border:1px solid #C9A84C99;background:#171d10}
+.say:focus-within{border-color:var(--lit)}
+.say input{flex:1;height:52px;padding:0 18px;border:0;outline:0;background:none;color:#FFCB74;font-size:17px}
+.say input::placeholder{color:#cfae78;opacity:1}
+.chips{display:flex;justify-content:center;gap:0 26px;margin-top:4px}
+.chips button{min-height:44px;padding:0;border:0;background:none;color:var(--cream);font-size:15px;cursor:pointer;text-decoration:underline #C9A84C80;text-underline-offset:6px}
+.chips button:hover{color:var(--lit)}
 
-.say3{padding:clamp(72px,10vw,132px) 0}
-.say3 .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:32px 64px;align-items:end;margin-bottom:56px}
-.say3 .lead p{font-size:19px}
-#kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-#kinds canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;background:#2a1c0c}
+.moments{padding:clamp(88px,10vw,140px) 0;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:clamp(36px,4.4vw,56px);background:var(--line);border:1px solid var(--line);text-align:left}
+.grid div{padding:34px 36px 32px;background:var(--night)}
+.grid h3{font:500 15px 'DM Sans',sans-serif;color:var(--lit)}
+.grid canvas{display:block;width:100%;max-width:310px;aspect-ratio:84/11;margin:12px 0 14px}
+.grid .voice{font-size:21px;text-wrap:pretty}
 
-.app{padding:clamp(72px,10vw,120px) 0;background:linear-gradient(#0D1208,#1C2B1E 22%,#1C2B1E 78%,#0D1208)}
-.app .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 64px;align-items:end;margin-bottom:40px}
-.app .lead p{font-size:19px}
-.shot{position:relative;border-radius:12px;overflow:hidden;background:#2a1c0c}
-.shot canvas{display:block;width:100%;aspect-ratio:16/8.4}
-.phone{position:absolute;right:28px;bottom:28px;width:212px;padding:18px 18px 20px;border-radius:26px;background:#10160de8;border:1px solid #C9A84C8c;box-shadow:0 16px 44px #000a}
-.phone b{display:block;font:900 34px/1.1 'Playfair Display',Georgia,serif;color:#F5F0E8;margin:8px 0 2px}
-.phone span{display:block;font-size:14px;line-height:1.45;color:#d9d4c6}
-.phone .k{color:#E8C97A;font-weight:700;margin-bottom:2px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:18px 0 26px}
-.steps button{padding:16px 0 6px;border:0;border-top:3px solid #F5F0E833;background:none;color:#F5F0E8;font:500 16px/1.45 'DM Sans',sans-serif;text-align:left;cursor:pointer}
-.steps button b{display:block;font:700 21px/1.2 'Playfair Display',Georgia,serif;margin-bottom:4px}
-.steps button[aria-pressed=true]{border-color:#E8C97A}.steps button[aria-pressed=true] b{color:#E8C97A}
-.app .small{margin:0;max-width:80ch}
+.match{padding-bottom:clamp(88px,10vw,140px);text-align:center}
+.frame{position:relative;max-width:940px;margin-inline:auto}
+.frame video{display:block;width:100%;aspect-ratio:16/9;background:var(--night);cursor:pointer}
+.frame::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0D1208,#0D120800 18%,#0D120800 58%,#0D1208),linear-gradient(90deg,#0D1208,#0D120800 12%,#0D120800 88%,#0D1208);transition:opacity .5s}
+.frame.on::after{opacity:0}
+.match .cap{position:relative;z-index:1;margin-top:-38px}
+.frame.on+.cap{margin-top:26px}
+.match .ctl{display:flex;justify-content:center;gap:14px;margin-top:22px}
+[hidden]{display:none!important}
 
-.join{position:relative;overflow:hidden;background:#0D1208}
-.join img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:46% 40%}
-.join::before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,#0D1208 40%,#0D1208b3 54%,#0D120800 74%),linear-gradient(#0D1208,#0D120800 14%,#0D120800 86%,#0D1208)}
-.join .t{position:relative;z-index:2;max-width:480px;padding:clamp(72px,10vw,132px) 0}
-.join form{display:grid;gap:18px;margin-top:32px}
-.join label{display:grid;gap:7px;font-weight:500}
-.join input,.join select{width:100%;min-height:56px;padding:0 16px;border:1px solid #C9A84C8c;border-radius:8px;background:#161d11;color:#F5F0E8;font:16px 'DM Sans',sans-serif}
-.join input::placeholder{color:#b9b6a8}
-.join .small{margin:0}
-#out{min-height:1.6em;color:#E8C97A;font-weight:500}
+.join{background:var(--night)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:center}
+.join img{display:block;width:100%;height:auto}
+.join form{display:grid;gap:18px;margin-top:26px;max-width:430px}
+.join .voice{margin-top:12px}
+.join label{display:grid;gap:6px;font-size:15px}
+.join input,.join select{width:100%;height:52px;padding:0 15px;border:1px solid #C9A84C80;border-radius:0;background:#171d10;color:var(--cream);font-size:16px}
+.join input::placeholder{color:#b4b1a2;opacity:1}
+#out{color:var(--lit)}#out:empty{display:none}
 
-.status{padding:72px 0 80px}
-.status .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
-.status h3{margin:0 0 12px;font-size:32px}
-.status p+p{margin-top:12px}
-footer{padding:30px 0 40px;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:center}
+.trade{margin-top:clamp(56px,7vw,96px);padding:clamp(56px,6vw,80px) 0;background:var(--green);text-align:center}
+.trade h2{font-size:26px}
+.trade p{margin:12px auto 26px;max-width:32em;color:#d5d2c4}
+footer{padding:26px 0 34px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:0 32px;justify-content:space-between;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){
  .wrap{width:calc(100% - 40px)}
- #stage{max-height:820px}.top{top:88px;inset-inline:16px}h1 em{display:block}
- .say{inset-inline:14px;bottom:14px}.window{flex-direction:column}.window input{flex:none}
- .chips{gap:0 18px}
- .film video{width:100%;aspect-ratio:9/16}
- .say3 .lead,.status .wrap{grid-template-columns:minmax(0,1fr)}
- #kinds{grid-template-columns:minmax(0,1fr);gap:36px}
- .app .lead{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.shot{border-radius:12px 12px 0 0}.shot canvas{aspect-ratio:4/3.3}.phone{position:static;width:auto;border-radius:0;border-width:1px 0 0;padding:14px 18px 16px}.phone b{font-size:28px;margin:4px 0 0}
- .join img{position:relative;width:100%;height:auto;aspect-ratio:1/1;display:block}
- .join::before{inset:0 0 auto;aspect-ratio:1/1;background:linear-gradient(#0D1208,#0D120800 16%,#0D120800 66%,#0D1208)}
- .join .t{padding:8px 0 64px}
+ nav{padding:10px 0}nav .wrap{width:calc(100% - 40px)}nav b{font-size:23px}nav .line{padding:0 16px;min-height:44px}
+ #scene{height:clamp(250px,44svh,380px)}
+ .open{margin-top:-26px}h1 em{display:block}.open .voice{margin-top:10px}
+ .say{margin-top:18px}.say input{padding:0 14px;font-size:16px}.say .gold{padding:0 16px}
+ .chips{gap:0 20px}
+ .grid{grid-template-columns:minmax(0,1fr)}.grid div{padding:24px 20px}
+ .match .wrap{width:100%}.match .cap{margin-top:-14px;padding-inline:20px}
+ .frame::after{background:linear-gradient(#0D1208,#0D120800 16%,#0D120800 70%,#0D1208)}
+ .join .wrap{grid-template-columns:minmax(0,1fr)}.join img{width:min(100%,330px);margin:0 auto -8px}
+ .join .t{text-align:center}.join form{max-width:none;text-align:left}
+ footer .wrap{display:grid;justify-items:center;justify-content:center}footer span{order:9;padding-top:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>ChattyCover</b><a href="#join">Join the waitlist</a></div></nav>
+<nav><div class="wrap"><b>ChattyCover</b><a class="line" href="#join">Join the waitlist</a></div></nav>
 
-<header id="stage">
-  <canvas id="hero" role="img" aria-label="Leather putter cover with an amber display showing your message"></canvas>
-  <div class="top"><h1>Your Game. <em>On Display.</em></h1></div>
-  <div class="say">
-    <form class="window" id="sayform"><input id="msg" name="message" maxlength="40" autocomplete="off" aria-label="Your message" placeholder="Type here. The cover says it."><button class="btn">I want one</button></form>
+<header>
+  <div id="scene"><video id="reel" src="scene.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1"></video><canvas id="hero" role="img" aria-label="Leather putter cover on the green at golden hour, its amber display showing your message"></canvas></div>
+  <div class="open wrap">
+    <h1>Your Game. <em>On Display.</em></h1>
+    <p class="voice">A leather head cover with a slim amber display. Your scores, your stories and a little friendly trash talk, right on your bag.</p>
+    <form class="say" id="sayform"><input id="msg" name="message" maxlength="40" autocomplete="off" aria-label="Your message" placeholder="Type here. The cover says it."><button class="gold">I want one</button></form>
     <div class="chips" id="chips"></div>
     <p class="small">Coming soon. Concept images shown.</p>
   </div>
 </header>
 
-<section class="film" aria-label="Concept film"><hr class="rule"><video id="film" muted playsinline loop preload="metadata" aria-label="Concept film: two golf head covers trade messages during a match"></video><hr class="rule"><div class="ctl"><button type="button" id="filmplay">Play film</button><button type="button" id="filmfull">Full screen</button></div></section>
-
-<section class="say3"><div class="wrap">
-  <div class="lead"><h2>Every round has a story. <em>Now it's on display.</em></h2><p>Picture a slim amber display behind a stitched window in the leather. You send the words from your phone. The bag does the talking.</p></div>
-  <div id="kinds"></div>
+<section class="moments"><div class="wrap">
+  <h2>Every round has a story. <em>Now it's on display.</em></h2>
+  <div class="grid" id="grid"></div>
 </div></section>
 
-<!-- app -->
-<section class="app"><div class="wrap">
-  <div class="lead"><h2>Add a golf app, <em>and it could follow your round.</em></h2><p>This is where we want to take it. Your golf app already tracks distance, putts and score. ChattyCover would put them on the bag.</p></div>
-  <div class="shot"><canvas id="shot" role="img"></canvas><div class="phone"><span class="k">Your golf app</span><span id="pt"></span><b id="pv"></b><span id="pn"></span></div></div>
-  <div class="steps" id="steps"></div>
-  <p class="small">A preview of what's next.</p>
+<section class="match" aria-label="The match, a short film"><div class="wrap">
+  <div class="frame" id="frame"><video id="film" src="match.mp4" poster="match.jpg" muted playsinline preload="none" aria-label="Short film: two golf head covers trade messages during a match"></video></div>
+  <div class="cap"><h2>1 up. Hole 14. <em>Your move.</em></h2>
+  <div class="ctl"><button type="button" class="line" id="filmplay">Watch the match</button><button type="button" class="line" id="filmfull" hidden>Full screen</button></div></div>
 </div></section>
-<!-- /app -->
-<section class="join" id="join">
-  <img src="driver.jpg" alt="Concept image of a cognac leather driver cover with ChattyCover lit on its display">
-  <div class="wrap"><div class="t"><div class="bar"></div><h2>Help us make <em>the first one.</em></h2>
+
+<section class="join" id="join"><div class="wrap">
+  <img src="driver-night.jpg" width="880" height="844" loading="lazy" alt="Concept image of a cognac leather driver cover with ChattyCover glowing on its display">
+  <div class="t"><h2>Help us make <em>the first one.</em></h2><p class="voice">Get on the list, and tell us what it's worth to you.</p>
   <form id="joinform">
     <label>Email<input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
     <label>What would you pay for one?<select id="price" name="price"><option value="">Choose one (optional)</option><option>Up to $60</option><option>Up to $100</option><option>Up to $150</option><option>More than $150</option><option>I just like the idea</option></select></label>
-    <button class="btn">Join the waitlist</button>
+    <button class="gold">Count me in</button>
     <p id="out" role="status"></p>
     <p class="small">We'll only email you about ChattyCover. We save your message too.</p>
-  </form></div></div>
-</section>
-
-<hr class="rule">
-<section class="status"><div class="wrap">
-  <h3>Make it with us</h3>
-  <div><p>We are looking for a head cover maker, golf brand or creator to build the first run.</p><p><a href="mailto:licensing@chattycover.com">licensing@chattycover.com</a></p></div>
+  </form></div>
 </div></section>
-<hr class="rule">
-<footer><div class="wrap"><span>© 2026 Silo Blu LLC. Patent pending.</span><a href="https://www.instagram.com/chattycover/">Instagram @chattycover</a><a href="mailto:hello@chattycover.com">hello@chattycover.com</a></div></footer>
 
+<section class="trade"><div class="wrap">
+  <h2>Make it with us</h2>
+  <p>We are looking for a head cover maker, golf brand or creator to build the first run.</p>
+  <a class="line" href="mailto:licensing@chattycover.com">licensing@chattycover.com</a>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Silo Blu LLC. Patent pending.</span><a href="https://www.instagram.com/chattycover/">Instagram @chattycover</a><a href="mailto:hello@chattycover.com">hello@chattycover.com</a></div></footer>
 <script src="led.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
-const QUAD=[[320,586],[766,529],[803,587],[358,658]],COLS=66;
-const canvas=$('hero'),ctx=canvas.getContext('2d'),photo=new Image();
-const demo=['NICE LAYUP','1 UP','LUCKY PUTT','STILL AWAY','PB: 68'];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLS=62,canvas=$('hero'),ctx=canvas.getContext('2d'),reel=$('reel'),first=new Image();
+// The display window drifts with the footage: its corners at source frames 0, 43 and 87 (1920 wide)
+const QO=[[[817,678],[1207,597],[1267,648],[862,742]],[[792,667],[1192,587],[1247,640],[838,734]],[[760,672],[1172,592],[1225,642],[804,739]]];
+const windowAt=t=>{const u=(1-Math.cos(2*Math.PI*t/18))/2*86/87,a=(1-u)*(1-2*u),b=4*u*(1-u),d=u*(2*u-1);return QO[0].map((p,k)=>[0,1].map(j=>a*p[j]+b*QO[1][k][j]+d*QO[2][k][j]))};
+const demo=['PB: 68','NICE LAYUP','1 UP','LUCKY PUTT','STILL AWAY'];
 let typed='',t0=performance.now(),last='';
-const current=now=>typed||demo[still?0:Math.floor(now/2600)%demo.length];
+if(still){reel.removeAttribute('autoplay');reel.pause()}else reel.play().catch(()=>{});
+// long lines hold for a beat, then scroll
+const roll=(ms,w,cols)=>(cols+Math.max(0,Math.floor((ms-900)/45)))%(w+cols);
 function paint(now){
   requestAnimationFrame(paint);
-  if(!photo.complete||!photo.naturalWidth)return;
+  const live=reel.readyState>1,src=live?reel:first;
+  if(!live&&!(first.complete&&first.naturalWidth))return;
   const r=canvas.getBoundingClientRect();if(r.bottom<0)return;
-  const text=current(now),w=ChattyLED.width(text),long=w>COLS-2;
-  const step=long&&!still?Math.floor((now-t0)/45)%(w+COLS):-1;
+  const text=typed||demo[still?0:Math.floor(now/3400)%demo.length],w=ChattyLED.width(text),long=w>COLS-2;
+  const step=long?(still?COLS:roll(now-t0,w,COLS)):null,t=live?reel.currentTime:0;
   const dpr=Math.min(devicePixelRatio||1,2),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
-  const key=[text,step,W,H].join('|');if(key===last)return;last=key;
+  const key=[text,step,t,W,H,live].join('|');if(key===last)return;last=key;
   if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
-  // desktop shows both covers under the headline; phones close in on yours
-  const wide=r.width>560,s=wide?Math.max(W/photo.width,H/photo.height):Math.max(W/590,H/photo.height*1.13);
-  const vw=W/s,vh=H/s,cx=Math.min(Math.max(wide?(r.width>1000?768:590):562,vw/2),photo.width-vw/2),cy=Math.min(Math.max(wide?512:1024,vh/2),photo.height-vh/2);
-  ctx.setTransform(s,0,0,s,W/2-cx*s,H/2-cy*s);ctx.imageSmoothingQuality='high';ctx.drawImage(photo,0,0);
-  ChattyLED.draw(ctx,QUAD,{text,cols:COLS,k:1,fs:s,scroll:long?(still?COLS:step):null});
-  // second cover stays dark until yours speaks
-  ChattyLED.draw(ctx,[[945,411],[1283,418],[1279,475],[936,466]],{text:typed?'...':'',cols:COLS,k:1,fs:s});
+  const wide=r.width>700,s=wide?Math.max(W/1920,H/1080):Math.max(W/1060,H/1080),vw=W/s,vh=H/s;
+  const cx=Math.min(Math.max(wide?960:930,vw/2),1920-vw/2),cy=Math.min(Math.max(wide?600:560,vh/2),1080-vh/2);
+  ctx.setTransform(s,0,0,s,W/2-cx*s,H/2-cy*s);ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,1920,1080);
+  ChattyLED.draw(ctx,windowAt(t),{text,cols:COLS,k:1,fs:s,scroll:step});
 }
-photo.src='two-covers.jpg';requestAnimationFrame(paint);
+first.src='scene.jpg';requestAnimationFrame(paint);
 $('msg').addEventListener('input',e=>{typed=e.target.value.trim();t0=performance.now()});
-for(const c of ['Nice layup','Scoreboard','Still away','You buy lunch']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('msg').value=c;$('msg').dispatchEvent(new Event('input',{bubbles:true}))};$('chips').append(b)}
+for(const c of ['Nice layup','Still away','You buy lunch']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('msg').value=c;$('msg').dispatchEvent(new Event('input',{bubbles:true}));if(!still)reel.play().catch(()=>{})};$('chips').append(b)}
 $('sayform').addEventListener('submit',e=>{e.preventDefault();$('join').scrollIntoView();$('email').focus({preventScroll:true})});
 
-const film=$('film'),phone=matchMedia('(max-width:760px)');
-const pick=()=>{const n=phone.matches?'film-vertical':'film-landscape';film.poster=n+'.jpg';film.src=n+'.mp4'};
-pick();phone.addEventListener('change',pick);
-// our own buttons sit under the film: built-in controls cover the titles at the bottom of the picture
-let stopped=still;
-const label=()=>{$('filmplay').textContent=film.paused?'Play film':'Pause film'};
-const toggle=()=>{stopped=!film.paused;film.paused?film.play().catch(()=>{}):film.pause()};
-film.addEventListener('play',label);film.addEventListener('pause',label);film.addEventListener('click',toggle);$('filmplay').addEventListener('click',toggle);
-$('filmfull').addEventListener('click',()=>{if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()});
-const filmIO=new IntersectionObserver(([e])=>{if(!e.isIntersecting)film.pause();else if(!stopped)film.play().catch(()=>{})},{threshold:.35});filmIO.observe(film);
+// four moments; the last one steps through a hole
+const moments=[
+ ['After a birdie putt',['BIRDIE!','PB: 68'],'Your personal best, front and center. No need to say a word.'],
+ ['Off the tee',['OUTDRIVING YOU AGAIN'],'Write your own trash talk. The cover does the talking.'],
+ ['In the match',['1 UP - HOLE 14'],'Where you stand, so nobody has to ask.'],
+ ['With a golf app, next',['389 YDS','148 TO GO','26 PUTTS','+3 THRU 14'],"Yardage, putts and score, as you play. A preview of what's next."]];
+const N=84,strips=moments.map(([a,msgs,b])=>{const d=document.createElement('div'),h=document.createElement('h3'),c=document.createElement('canvas'),p=document.createElement('p');h.textContent=a;p.textContent=b;p.className='voice';c.setAttribute('role','img');c.setAttribute('aria-label','Display reading '+msgs.join(', then '));d.append(h,c,p);$('grid').append(d);return{c,msgs,key:'',seen:true}});
+const stripIO=new IntersectionObserver(es=>es.forEach(e=>{strips.find(s=>s.c===e.target).seen=e.isIntersecting}));strips.forEach(s=>stripIO.observe(s.c));
+function drawStrips(now){for(const s of strips){if(!s.seen||!s.c.clientWidth)continue;
+  const text=s.msgs[still?0:Math.floor(now/3000)%s.msgs.length],w=ChattyLED.width(text),step=w>N-2?(still?N:roll(now%((w+N)*45+900),w,N)):null;
+  const W=Math.round(s.c.clientWidth*Math.min(devicePixelRatio||1,2)),k=[text,step,W].join('|');if(k===s.key)continue;s.key=k;
+  const z=W/840,g=s.c.getContext('2d');s.c.width=W;s.c.height=Math.round(W*11/84);g.setTransform(z,0,0,z,0,0);ChattyLED.draw(g,[[0,0],[840,0],[840,110],[0,110]],{text,cols:N,k:1,fs:z,scroll:step})}
+  requestAnimationFrame(drawStrips)}
+requestAnimationFrame(drawStrips);
 
-// photo, display window, view centre and width, columns, message, title, text
-const kinds=[
- ['two-covers.jpg',[[945,411],[1283,418],[1279,475],[936,466]],1112,446,500,66,'LUCKY PUTT','The banter','Your own lines, sent when they sting the most.'],
- ['driver.jpg',[[585,427],[862,411],[870,466],[594,484]],728,446,430,50,'PB: 68','The bragging','A birdie, a personal best, a par save nobody saw.'],
- ['two-covers.jpg',QUAD,562,592,660,66,'1 UP','The score','Where the match stands, so nobody has to ask.']];
-const cells=kinds.map(k=>{const d=document.createElement('div'),c=document.createElement('canvas'),H=document.createElement('h3'),P=document.createElement('p'),im=new Image();c.setAttribute('role','img');c.setAttribute('aria-label','Head cover display reading '+k[6]);H.textContent=k[7];P.textContent=k[8];d.append(c,H,P);$('kinds').append(d);im.onload=()=>drawKind(c,k,im);im.src=k[0];return[c,k,im]});
-function drawKind(c,[,q,cx,cy,vw,cols,text],im){if(!im.naturalWidth||!c.clientWidth)return;const w=c.width=Math.round(c.clientWidth*Math.min(devicePixelRatio||1,2)),h=c.height=Math.round(w*.75),s=w/vw,g=c.getContext('2d');g.setTransform(s,0,0,s,w/2-cx*s,h/2-cy*s);g.imageSmoothingQuality='high';g.drawImage(im,0,0);ChattyLED.draw(g,q,{text,cols,k:1,fs:s});g.setTransform(1,0,0,1,0,0);const v=g.createRadialGradient(w/2,h/2,h*.4,w/2,h/2,w*.68);v.addColorStop(0,'rgba(13,18,8,0)');v.addColorStop(1,'rgba(13,18,8,.7)');g.fillStyle=v;g.fillRect(0,0,w,h)}
-const kindsRO=new ResizeObserver(()=>cells.forEach(([c,k,im])=>drawKind(c,k,im)));kindsRO.observe($('kinds'));
+// the film waits to be asked, and returns to its still when it ends
+const film=$('film'),frame=$('frame'),play=$('filmplay'),full=$('filmfull');
+const toggle=()=>{film.paused?film.play().catch(()=>{}):film.pause()};
+film.addEventListener('play',()=>{frame.classList.add('on');play.textContent='Pause';full.hidden=false});
+film.addEventListener('pause',()=>{play.textContent='Keep watching'});
+film.addEventListener('ended',()=>{frame.classList.remove('on');play.textContent='Watch it again';full.hidden=true;film.load()});
+film.addEventListener('click',toggle);play.addEventListener('click',toggle);
+full.addEventListener('click',()=>{if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()});
+const filmIO=new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!film.paused)film.pause()});filmIO.observe(film);
 
-/* app */
-// one hole, start to finish: photo, window, view centre and width, columns, cover text, step title, step text, phone lines
-const DRV=['driver.jpg',[[585,427],[862,411],[870,466],[594,484]],700,430,900,58],PUT=['two-covers.jpg',QUAD,610,600,980,66];
-const hole=[
- [DRV,'389 YDS','On the tee','The driver cover shows the hole.','Hole 14, par 4','389 yds','From your tees'],
- [DRV,'148 TO GO','After the drive','It counts down to your next shot.','Hole 14, shot 2','148 yds','To the middle of the green'],
- [PUT,'PUTTS: 26','On the green','The putter cover keeps the putt count.','Hole 14, green','26 putts','So far this round'],
- [PUT,'+3 THRU 14','Walking off','Then it posts your score.','Hole 14 complete','+3','Through 14 holes']];
-const pics={};let at=0,held=still,seen=false;
-for(const f of ['driver.jpg','two-covers.jpg']){pics[f]=new Image();pics[f].onload=()=>showStep(at);pics[f].src=f}
-const stepButtons=hole.map((h,i)=>{const b=document.createElement('button'),t=document.createElement('b');b.type='button';t.textContent=h[2];b.append(t,h[3]);b.onclick=()=>{held=true;showStep(i)};$('steps').append(b);return b});
-function showStep(i){at=i;const [[f,q,cx,cy,vw,cols],text,,,a,v,n]=hole[i],c=$('shot'),im=pics[f];stepButtons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('pt').textContent=a;$('pv').textContent=v;$('pn').textContent=n;c.setAttribute('aria-label','Concept image: head cover display reading '+text);
- if(!im.naturalWidth||!c.clientWidth)return;const d=Math.min(devicePixelRatio||1,2),w=c.width=Math.round(c.clientWidth*d),h=c.height=Math.round(c.clientHeight*d),small=c.clientWidth<700,s=Math.max(w/(small?vw*.62:vw),h/im.naturalHeight),W2=w/s/2,H2=h/s/2;
- const wx=(q[0][0]+q[2][0])/2,X=Math.min(Math.max(small?wx:cx+W2*.12,W2),im.naturalWidth-W2),Y=Math.min(Math.max(cy,H2),im.naturalHeight-H2),g=c.getContext('2d');
- g.setTransform(s,0,0,s,w/2-X*s,h/2-Y*s);g.imageSmoothingQuality='high';g.drawImage(im,0,0);ChattyLED.draw(g,q,{text,cols,k:1,fs:s});if(f==='two-covers.jpg')ChattyLED.draw(g,[[945,411],[1283,418],[1279,475],[936,466]],{text:'',cols:66,k:1,fs:s});
- g.setTransform(1,0,0,1,0,0);const G=g.createRadialGradient(w/2,h/2,h*.45,w/2,h/2,w*.66);G.addColorStop(0,'rgba(13,18,8,0)');G.addColorStop(1,'rgba(13,18,8,.72)');g.fillStyle=G;g.fillRect(0,0,w,h)}
-const shotRO=new ResizeObserver(()=>showStep(at));shotRO.observe($('shot'));
-const shotIO=new IntersectionObserver(([e])=>{seen=e.isIntersecting},{threshold:.4});shotIO.observe($('shot'));
-setInterval(()=>{if(seen&&!held&&!document.hidden)showStep((at+1)%hole.length)},3400);
-/* /app */
 $('joinform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,out=$('out'),b=f.querySelector('button');
   b.disabled=true;out.textContent='Sending';
   try{const r=await fetch('https://formspree.io/f/mpqoqknb',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:$('email').value,price:$('price').value,message:$('msg').value,source:new URLSearchParams(location.search).get('from')||'direct'})});
