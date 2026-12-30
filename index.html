@@ -156,6 +156,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <script>
 {
 const $=i=>document.getElementById(i);
+// private visit counts: anonymous, no cookies
+const tally=e=>{try{window.goatcounter.count({path:e,title:e,event:true})}catch{}};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLS=62,canvas=$('hero'),ctx=canvas.getContext('2d'),reel=$('reel'),first=new Image();
 // The display window drifts with the footage: its corners at source frames 0, 43 and 87 (1920 wide)
@@ -184,7 +186,7 @@ function paint(now){
 first.src='scene.jpg';requestAnimationFrame(paint);
 $('msg').addEventListener('input',e=>{typed=e.target.value.trim();t0=performance.now()});
 for(const [c,v=c] of [['Outdriving you','Outdriving you again'],['Nice layup'],['Lucky putt']]){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('msg').value=v;$('msg').dispatchEvent(new Event('input',{bubbles:true}));if(!still)reel.play().catch(()=>{})};$('chips').append(b)}
-$('sayform').addEventListener('submit',e=>{e.preventDefault();$('join').scrollIntoView();$('email').focus({preventScroll:true})});
+$('sayform').addEventListener('submit',e=>{e.preventDefault();tally('i-want-one');$('join').scrollIntoView();$('email').focus({preventScroll:true})});
 
 // four moments, each set off by the round itself
 const moments=[
@@ -206,7 +208,8 @@ const film=$('film'),frame=$('frame'),play=$('filmplay'),full=$('filmfull');
 const toggle=()=>{film.paused?film.play().catch(()=>{}):film.pause()};
 film.addEventListener('play',()=>{frame.classList.add('on');play.textContent='Pause';full.hidden=false});
 film.addEventListener('pause',()=>{play.textContent='Keep watching'});
-film.addEventListener('ended',()=>{frame.classList.remove('on');play.textContent='Watch it again';full.hidden=true;film.load()});
+film.addEventListener('play',()=>tally('film-started'),{once:true});
+film.addEventListener('ended',()=>{tally('film-finished');frame.classList.remove('on');play.textContent='Watch it again';full.hidden=true;film.load()});
 film.addEventListener('click',toggle);play.addEventListener('click',toggle);
 full.addEventListener('click',()=>{if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()});
 const filmIO=new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!film.paused)film.pause()});filmIO.observe(film);
@@ -214,10 +217,12 @@ const filmIO=new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!film.paused
 $('joinform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,out=$('out'),b=f.querySelector('button');
   b.disabled=true;out.textContent='Sending';
   try{const r=await fetch('https://formspree.io/f/mpqoqknb',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:$('email').value,price:$('price').value,message:$('msg').value,source:new URLSearchParams(location.search).get('from')||'direct'})});
-    if(!r.ok)throw 0;f.reset();out.textContent="You're on the list. Thank you."}
+    if(!r.ok)throw 0;tally('signup');f.reset();out.textContent="You're on the list. Thank you."}
   catch{out.textContent='That did not go through. Please try again, or email hello@chattycover.com.'}
   b.disabled=false});
 }
 </script>
+<script>window.goatcounter={path:'/',referrer:()=>new URLSearchParams(location.search).get('from')||document.referrer}</script>
+<script async src="https://gc.zgo.at/count.js" data-goatcounter="https://chattycover.goatcounter.com/count"></script>
 </body>
 </html>
