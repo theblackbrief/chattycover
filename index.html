@@ -6,9 +6,9 @@
 <title>ChattyCover | Your Game. On Display.</title>
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://chattycover.com/">
-<meta name="description" content="A leather golf head cover with a slim amber display. Your scores, your stories and a little friendly trash talk, right on your bag. Coming soon.">
+<meta name="description" content="A leather golf head cover with a slim amber display. Your yardage, your score and a little trash talk, right on your bag. Coming soon.">
 <meta property="og:title" content="ChattyCover. Your Game. On Display.">
-<meta property="og:description" content="Every round has a story. Now it's on display. Type a message and see it on the cover.">
+<meta property="og:description" content="Every round has a story. Now it's on display. Yardage, score and a little trash talk, right on your bag.">
 <meta property="og:image" content="https://chattycover.com/og-image.jpg">
 <meta property="og:url" content="https://chattycover.com">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,6 +62,8 @@ nav .line:hover{background:var(--gold)}
 .grid canvas{display:block;width:100%;max-width:310px;aspect-ratio:84/11;margin:12px 0 14px}
 .grid .voice{font-size:21px;text-wrap:pretty}
 
+.moments .cue{margin-top:28px}
+
 .match{padding-bottom:clamp(88px,10vw,140px);text-align:center}
 .frame{position:relative;max-width:940px;margin-inline:auto}
 .frame video{display:block;width:100%;aspect-ratio:16/9;background:var(--night);cursor:pointer}
@@ -112,9 +114,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div id="scene"><video id="reel" src="scene.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1"></video><canvas id="hero" role="img" aria-label="Leather putter cover on the green at golden hour, its amber display showing your message"></canvas></div>
   <div class="open wrap">
     <h1>Your Game. <em>On Display.</em></h1>
-    <p class="voice">A leather head cover with a slim amber display. Your scores, your stories and a little friendly trash talk, right on your bag.</p>
-    <form class="say" id="sayform"><input id="msg" name="message" maxlength="40" autocomplete="off" aria-label="Your message" placeholder="Type here. The cover says it."><button class="gold">I want one</button></form>
+    <p class="voice">A leather head cover that follows your round. Yardage, score and a little trash talk, right on your bag. You just play.</p>
+    <form class="say" id="sayform"><input id="msg" name="message" maxlength="40" autocomplete="off" aria-label="Your trash talk" placeholder="Try your trash talk"><button class="gold">I want one</button></form>
     <div class="chips" id="chips"></div>
+    <p class="small">Set it before you tee off. It picks its moment.</p>
     <p class="small">Coming soon. Concept images shown.</p>
   </div>
 </header>
@@ -122,12 +125,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section class="moments"><div class="wrap">
   <h2>Every round has a story. <em>Now it's on display.</em></h2>
   <div class="grid" id="grid"></div>
+  <p class="voice cue">Designed to take its cues from your golf app. A preview of what's next.</p>
 </div></section>
 
-<section class="match" aria-label="The match, a short film"><div class="wrap">
-  <div class="frame" id="frame"><video id="film" src="match.mp4" poster="match.jpg" muted playsinline preload="none" aria-label="Short film: two golf head covers trade messages during a match"></video></div>
-  <div class="cap"><h2>1 up. Hole 14. <em>Your move.</em></h2>
-  <div class="ctl"><button type="button" class="line" id="filmplay">Watch the match</button><button type="button" class="line" id="filmfull" hidden>Full screen</button></div></div>
+<section class="match" aria-label="One round, a short film"><div class="wrap">
+  <div class="frame" id="frame"><video id="film" src="round.mp4" poster="round.jpg" muted playsinline preload="none" aria-label="Short film: a golf head cover shows yardage, a birdie, the match score and trash talk as a round unfolds"></video></div>
+  <div class="cap"><h2>You play. <em>It does the talking.</em></h2>
+  <div class="ctl"><button type="button" class="line" id="filmplay">Watch the round</button><button type="button" class="line" id="filmfull" hidden>Full screen</button></div></div>
 </div></section>
 
 <section class="join" id="join"><div class="wrap">
@@ -138,7 +142,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <label>What would you pay for one?<select id="price" name="price"><option value="">Choose one (optional)</option><option>Up to $60</option><option>Up to $100</option><option>Up to $150</option><option>More than $150</option><option>I just like the idea</option></select></label>
     <button class="gold">Count me in</button>
     <p id="out" role="status"></p>
-    <p class="small">We'll only email you about ChattyCover. We save your message too.</p>
+    <p class="small">We'll only email you about ChattyCover. We save your trash talk too.</p>
   </form></div>
 </div></section>
 
@@ -157,7 +161,7 @@ const COLS=62,canvas=$('hero'),ctx=canvas.getContext('2d'),reel=$('reel'),first=
 // The display window drifts with the footage: its corners at source frames 0, 43 and 87 (1920 wide)
 const QO=[[[817,678],[1207,597],[1267,648],[862,742]],[[792,667],[1192,587],[1247,640],[838,734]],[[760,672],[1172,592],[1225,642],[804,739]]];
 const windowAt=t=>{const u=(1-Math.cos(2*Math.PI*t/18))/2*86/87,a=(1-u)*(1-2*u),b=4*u*(1-u),d=u*(2*u-1);return QO[0].map((p,k)=>[0,1].map(j=>a*p[j]+b*QO[1][k][j]+d*QO[2][k][j]))};
-const demo=['PB: 68','NICE LAYUP','1 UP','LUCKY PUTT','STILL AWAY'];
+const demo=['389 YDS','BIRDIE!','1 UP','+3 THRU 14','PUTTS: 26'];
 let typed='',t0=performance.now(),last='';
 if(still){reel.removeAttribute('autoplay');reel.pause()}else reel.play().catch(()=>{});
 // long lines hold for a beat, then scroll
@@ -179,15 +183,15 @@ function paint(now){
 }
 first.src='scene.jpg';requestAnimationFrame(paint);
 $('msg').addEventListener('input',e=>{typed=e.target.value.trim();t0=performance.now()});
-for(const c of ['Nice layup','Still away','You buy lunch']){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('msg').value=c;$('msg').dispatchEvent(new Event('input',{bubbles:true}));if(!still)reel.play().catch(()=>{})};$('chips').append(b)}
+for(const [c,v=c] of [['Outdriving you','Outdriving you again'],['Nice layup'],['Lucky putt']]){const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>{$('msg').value=v;$('msg').dispatchEvent(new Event('input',{bubbles:true}));if(!still)reel.play().catch(()=>{})};$('chips').append(b)}
 $('sayform').addEventListener('submit',e=>{e.preventDefault();$('join').scrollIntoView();$('email').focus({preventScroll:true})});
 
-// four moments; the last one steps through a hole
+// four moments, each set off by the round itself
 const moments=[
- ['After a birdie putt',['BIRDIE!','PB: 68'],'Your personal best, front and center. No need to say a word.'],
- ['Off the tee',['OUTDRIVING YOU AGAIN'],'Write your own trash talk. The cover does the talking.'],
- ['In the match',['1 UP - HOLE 14'],'Where you stand, so nobody has to ask.'],
- ['With a golf app, next',['389 YDS','148 TO GO','26 PUTTS','+3 THRU 14'],"Yardage, putts and score, as you play. A preview of what's next."]];
+ ['Tee to green',['389 YDS','148 TO GO'],'The yardage, without pulling out your phone.'],
+ ['On the green',['BIRDIE!','PUTTS: 26'],'Your birdies and your putt count. No need to say a word.'],
+ ['In the match',['1 UP - HOLE 14','+3 THRU 14'],'Where you stand, so nobody has to ask.'],
+ ['After a big drive',['OUTDRIVING YOU AGAIN'],'Trash talk, right on cue. You never touch your phone.']];
 const N=84,strips=moments.map(([a,msgs,b])=>{const d=document.createElement('div'),h=document.createElement('h3'),c=document.createElement('canvas'),p=document.createElement('p');h.textContent=a;p.textContent=b;p.className='voice';c.setAttribute('role','img');c.setAttribute('aria-label','Display reading '+msgs.join(', then '));d.append(h,c,p);$('grid').append(d);return{c,msgs,key:'',seen:true}});
 const stripIO=new IntersectionObserver(es=>es.forEach(e=>{strips.find(s=>s.c===e.target).seen=e.isIntersecting}));strips.forEach(s=>stripIO.observe(s.c));
 function drawStrips(now){for(const s of strips){if(!s.seen||!s.c.clientWidth)continue;
