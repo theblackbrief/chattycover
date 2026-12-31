@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChattyCover | Your Game. On Display.</title>
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ChattyCover">
 <link rel="canonical" href="https://chattycover.com/">
 <meta name="description" content="A leather golf head cover with a slim amber display. Your yardage, your score and a little trash talk, right on your bag. Coming soon.">
 <meta property="og:title" content="ChattyCover. Your Game. On Display.">
@@ -38,6 +42,8 @@ button,input,select{font:inherit}
 nav{position:absolute;inset:0 0 auto;z-index:3;padding:18px 0}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 80px)}
 nav b{font:700 25px 'Playfair Display',Georgia,serif;color:var(--lit);text-shadow:0 1px 14px #0D1208}
+nav b{display:flex;align-items:center;gap:12px}
+nav b img{border-radius:9px}
 nav .line{background:#0D120873}
 nav .line:hover{background:var(--gold)}
 
@@ -105,10 +111,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  footer .wrap{display:grid;justify-items:center;justify-content:center}footer span{order:9;padding-top:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:480px){nav b{gap:9px;font-size:21px}nav b img{width:34px;height:34px}nav .line{padding:0 13px;font-size:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>ChattyCover</b><a class="line" href="#join">Join the waitlist</a></div></nav>
+<nav><div class="wrap"><b><img src="/icon-192.png" alt="" width="40" height="40">ChattyCover</b><a class="line" href="#join">Join the waitlist</a></div></nav>
 
 <header>
   <div id="scene"><video id="reel" src="scene.mp4" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1"></video><canvas id="hero" role="img" aria-label="Leather putter cover on the green at golden hour, its amber display showing your message"></canvas></div>
